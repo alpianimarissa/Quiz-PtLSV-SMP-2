@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Interaktif PtLSV Lanjutan - 30 Soal Matematika SMP</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX untuk Render Rumus LaTeX Cepat & Rapi -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Sticky -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0">
+          &le; &ge;
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Kuis Interaktif PtLSV Lanjutan (30 Soal)</h1>
+          <p class="text-xs sm:text-sm text-slate-500">15 Soal Operasi 2 Langkah atau Lebih &amp; 15 Soal Cerita Matematika SMP</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Indikator Penyimpanan Lokal -->
+        <div id="local-save-badge" class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2 rounded-2xl text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Tersimpan Otomatis</span>
+        </div>
+
+        <!-- Ringkasan Skor Header -->
+        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2 rounded-2xl">
+          <div class="text-right">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Skor Benar</div>
+            <div id="header-score-text" class="text-xs sm:text-sm font-bold text-indigo-700">0 / 30 Soal</div>
+          </div>
+          <div class="w-16 sm:w-20 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Tombol Ulangi Kuis -->
+        <button type="button" onclick="openResetModal()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold transition">
+          Ulangi Kuis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Kolom Kiri: Kartu Soal, Pilihan Ganda & Umpan Balik -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
+
+          <!-- Metadata Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">
+                Soal 1 dari 30
+              </span>
+              <span id="q-type-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+                2 Langkah atau Lebih
+              </span>
+            </div>
+            <span id="q-answered-status" class="text-xs font-semibold text-slate-400">
+              Belum dijawab
+            </span>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div id="q-text" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Pilihan Ganda A, B, C, D -->
+          <div id="q-options" class="space-y-3">
+            <!-- Diisi via JS -->
+          </div>
+
+          <!-- Umpan Balik Benar / Salah & Pembahasan Langsung -->
+          <div id="q-feedback" class="hidden rounded-2xl border p-4 sm:p-5 space-y-2 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <div id="q-feedback-title" class="text-sm sm:text-base font-extrabold"></div>
+              <span id="q-feedback-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="q-feedback-body" class="text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+
+          <!-- Tombol Navigasi Sebelumnya / Selanjutnya -->
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="btn-prev" onclick="goPrev()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none transition">
+              &larr; Sebelumnya
+            </button>
+
+            <button type="button" id="btn-summary-end" onclick="openSummaryModal()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Lihat Rekap Nilai
+            </button>
+
+            <button type="button" id="btn-next" onclick="goNext()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm disabled:opacity-40 disabled:pointer-events-none transition">
+              Selanjutnya &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Sistem Navigasi Nomor Soal & Ringkasan -->
+      <div class="lg:col-span-4 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-900">Navigasi 30 Soal</h2>
+            <span id="nav-done-count" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">
+              0 / 30 Terisi
+            </span>
+          </div>
+
+          <!-- Keterangan Warna Status -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+              <span>Jawaban Benar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span>
+              <span>Jawaban Salah</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Belum Dijawab</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-white ring-2 ring-indigo-600 inline-block"></span>
+              <span>Soal Aktif</span>
+            </div>
+          </div>
+
+          <!-- Grid Tombol Nomor 1 sampai 30 -->
+          <div id="nav-numbers-grid" class="grid grid-cols-5 gap-2">
+            <!-- Diisi via JS -->
+          </div>
+
+          <button type="button" onclick="openSummaryModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+            Buka Rekap Nilai &amp; Statistik
+          </button>
+        </div>
+
+        <!-- Catatan Aturan Singkat -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
+          <div class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">Catatan Cepat PtLSV</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Nomor <strong>1 &ndash; 15</strong> melatih penyelesaian PtLSV 2 langkah atau lebih (distributif, pecahan, dan variabel di kedua ruas).<br>
+            2. Nomor <strong>16 &ndash; 30</strong> melatih pemodelan soal cerita baru. Jangan lupa balik tanda pertidaksamaan jika membagi atau mengali dengan bilangan negatif!
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Rekap Nilai -->
+  <div id="summary-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-5">
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+          Rekap Hasil Pengerjaan
+        </span>
+        <h3 class="text-xl font-extrabold text-slate-900">Statistik Kuis PtLSV Lanjutan (30 Soal)</h3>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div id="sum-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+          <div class="text-xs font-semibold text-emerald-800 mt-0.5">Benar</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+          <div id="sum-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+          <div class="text-xs font-semibold text-rose-800 mt-0.5">Salah</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200">
+          <div id="sum-empty" class="text-2xl font-extrabold text-slate-700">30</div>
+          <div class="text-xs font-semibold text-slate-600 mt-0.5">Belum Diisi</div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-indigo-600 text-white flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold text-indigo-200 uppercase">Nilai Akhir (0 - 100)</div>
+          <div id="sum-note" class="text-xs sm:text-sm text-indigo-100 mt-0.5">Lanjutkan pengerjaan hingga seluruh 30 soal terisi.</div>
+        </div>
+        <div id="sum-score-100" class="text-3xl font-extrabold">0</div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeSummaryModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Ulangi Kuis -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">Ulangi Kuis dari Soal 1?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Seluruh jawaban yang sudah tersimpan pada perangkat ini akan dihapus dan skor kembali ke 0.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Batal
+        </button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+          Ya, Hapus &amp; Ulangi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      Kuis Interaktif Matematika SMP &bull; Pertidaksamaan Linear Satu Variabel (PtLSV) Lanjutan
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * BANK 30 SOAL PTLSV LANJUTAN
+     * - Nomor 1 - 15 : 15 Soal Operasi 2 Langkah atau Lebih (Baru)
+     * - Nomor 16 - 30: 15 Soal Cerita (Baru)
+     */
+    const quizQuestions = [
+      // --- KELOMPOK 1: 15 SOAL OPERASI 2 LANGKAH ATAU LEBIH (Nomor 1 - 15) ---
+      {
+        id: 1,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan himpunan penyelesaian dari pertidaksamaan $3x - 7 > 14$!",
+        options: ["$x > 7$", "$x < 7$", "$x > \\frac{7}{3}$", "$x \\ge 7$"],
+        answer: 0, // A
+        explanation: "Tambahkan kedua ruas dengan $7$: $3x > 14 + 7 \\implies 3x > 21$. Bagi kedua ruas dengan $3$, diperoleh $x > 7$."
+      },
+      {
+        id: 2,
+        type: "2 Langkah atau Lebih",
+        question: "Penyelesaian dari pertidaksamaan $17 - 5x \\ge 2$ adalah...",
+        options: ["$x \\ge 3$", "$x \\le 3$", "$x \\le -3$", "$x \\ge -3$"],
+        answer: 1, // B
+        explanation: "Kurangi kedua ruas dengan $17$: $-5x \\ge -15$. Bagi dengan $-5$ sambil membalik tanda $\\ge$ menjadi $\\le$: $x \\le \\frac{-15}{-5}$, sehingga $x \\le 3$."
+      },
+      {
+        id: 3,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan penyelesaian dari pertidaksamaan $4x + 9 \\le 7x - 6$!",
+        options: ["$x \\le 5$", "$x \\ge -5$", "$x \\ge 5$", "$x \\le 1$"],
+        answer: 2, // C
+        explanation: "Kumpulkan suku bervariabel ke kiri: $4x - 7x \\le -6 - 9 \\implies -3x \\le -15$. Bagi dengan $-3$ dan balikkan tanda: $x \\ge 5$."
+      },
+      {
+        id: 4,
+        type: "2 Langkah atau Lebih",
+        question: "Himpunan penyelesaian dari pertidaksamaan $5(x - 3) < 2x + 6$ adalah...",
+        options: ["$x < 3$", "$x > 7$", "$x \\le 7$", "$x < 7$"],
+        answer: 3, // D
+        explanation: "Jabarkan kurung: $5x - 15 < 2x + 6$. Kelompokkan suku sejenis: $5x - 2x < 6 + 15 \\implies 3x < 21$, sehingga $x < 7$."
+      },
+      {
+        id: 5,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan nilai $x$ yang memenuhi pertidaksamaan $12 - 3(2x + 1) > -9$!",
+        options: ["$x < 3$", "$x > 3$", "$x < -3$", "$x \\le 3$"],
+        answer: 0, // A
+        explanation: "Jabarkan kurung: $12 - 6x - 3 > -9 \\implies 9 - 6x > -9$. Kurangi $9$: $-6x > -18$. Bagi dengan $-6$ dan balikkan tanda: $x < 3$."
+      },
+      {
+        id: 6,
+        type: "2 Langkah atau Lebih",
+        question: "Penyelesaian dari pertidaksamaan $\\frac{3x - 2}{4} \\le 4$ adalah...",
+        options: ["$x \\le 18$", "$x \\le 6$", "$x \\ge 6$", "$x < 6$"],
+        answer: 1, // B
+        explanation: "Kalikan kedua ruas dengan $4$: $3x - 2 \\le 16$. Tambahkan $2$: $3x \\le 18$. Bagi dengan $3$, diperoleh $x \\le 6$."
+      },
+      {
+        id: 7,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan himpunan penyelesaian dari $\\frac{5 - 2x}{3} > 3$!",
+        options: ["$x > -2$", "$x < 2$", "$x < -2$", "$x \\le -2$"],
+        answer: 2, // C
+        explanation: "Kalikan kedua ruas dengan $3$: $5 - 2x > 9$. Kurangi $5$: $-2x > 4$. Bagi dengan $-2$ dan balikkan tanda: $x < -2$."
+      },
+      {
+        id: 8,
+        type: "2 Langkah atau Lebih",
+        question: "Penyelesaian dari pertidaksamaan $\\frac{2}{3}x - 4 \\ge 2$ adalah...",
+        options: ["$x \\ge 4$", "$x \\le 9$", "$x \\ge 3$", "$x \\ge 9$"],
+        answer: 3, // D
+        explanation: "Tambahkan $4$ pada kedua ruas: $\\frac{2}{3}x \\ge 6$. Kalikan kedua ruas dengan $\\frac{3}{2}$: $x \\ge 6 \\times \\frac{3}{2}$, sehingga $x \\ge 9$."
+      },
+      {
+        id: 9,
+        type: "2 Langkah atau Lebih",
+        question: "Himpunan penyelesaian dari pertidaksamaan $3(2x - 1) - 4(x + 2) \\ge 1$ adalah...",
+        options: ["$x \\ge 6$", "$x \\le 6$", "$x \\ge -5$", "$x > 6$"],
+        answer: 0, // A
+        explanation: "Jabarkan kedua kurung: $6x - 3 - 4x - 8 \\ge 1 \\implies 2x - 11 \\ge 1$. Tambahkan $11$: $2x \\ge 12$, sehingga $x \\ge 6$."
+      },
+      {
+        id: 10,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan penyelesaian dari pertidaksamaan $\\frac{x + 3}{2} < \\frac{2x - 1}{3}$!",
+        options: ["$x < 11$", "$x > 11$", "$x > 7$", "$x < 7$"],
+        answer: 1, // B
+        explanation: "Kalikan kedua ruas dengan KPK dari $2$ dan $3$, yaitu $6$: $3(x + 3) < 2(2x - 1) \\implies 3x + 9 < 4x - 2$. Pindahkan suku: $9 + 2 < 4x - 3x \\implies x > 11$."
+      },
+      {
+        id: 11,
+        type: "2 Langkah atau Lebih",
+        question: "Penyelesaian dari pertidaksamaan $2(4 - x) + 5x \\le 3(x + 4) - x$ adalah...",
+        options: ["$x \\ge 4$", "$x < 4$", "$x \\le 4$", "$x \\le -4$"],
+        answer: 2, // C
+        explanation: "Jabarkan kedua ruas: $8 - 2x + 5x \\le 3x + 12 - x \\implies 8 + 3x \\le 2x + 12$. Kurangi $2x$ dan $8$: $3x - 2x \\le 12 - 8 \\implies x \\le 4$."
+      },
+      {
+        id: 12,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan nilai $x$ yang memenuhi $6 - \\frac{3x}{2} > 12$!",
+        options: ["$x > -4$", "$x < 4$", "$x > 4$", "$x < -4$"],
+        answer: 3, // D
+        explanation: "Kurangi $6$ dari kedua ruas: $-\\frac{3x}{2} > 6$. Kalikan kedua ruas dengan $-\\frac{2}{3}$ dan balikkan tanda: $x < 6 \\times (-\\frac{2}{3})$, sehingga $x < -4$."
+      },
+      {
+        id: 13,
+        type: "2 Langkah atau Lebih",
+        question: "Himpunan penyelesaian dari pertidaksamaan $\\frac{2x - 1}{3} - \\frac{x + 2}{4} \\ge 1$ adalah...",
+        options: ["$x \\ge \\frac{22}{5}$", "$x \\le \\frac{22}{5}$", "$x \\ge 2$", "$x \\ge 4$"],
+        answer: 0, // A
+        explanation: "Kalikan semua suku dengan $12$: $4(2x - 1) - 3(x + 2) \\ge 12 \\implies 8x - 4 - 3x - 6 \\ge 12 \\implies 5x - 10 \\ge 12 \\implies 5x \\ge 22 \\implies x \\ge \\frac{22}{5}$."
+      },
+      {
+        id: 14,
+        type: "2 Langkah atau Lebih",
+        question: "Tentukan penyelesaian dari pertidaksamaan $0,5x + 1,4 < 0,2x + 2,9$!",
+        options: ["$x > 5$", "$x < 5$", "$x \\le 5$", "$x < 15$"],
+        answer: 1, // B
+        explanation: "Kalikan kedua ruas dengan $10$ agar menjadi bilangan bulat: $5x + 14 < 2x + 29 \\implies 3x < 15 \\implies x < 5$."
+      },
+      {
+        id: 15,
+        type: "2 Langkah atau Lebih",
+        question: "Penyelesaian dari pertidaksamaan $-2(3x - 4) + 5 > 7 - 4(x - 1)$ adalah...",
+        options: ["$x > 1$", "$x < -1$", "$x < 1$", "$x \\le 1$"],
+        answer: 2, // C
+        explanation: "Jabarkan kedua ruas: $-6x + 8 + 5 > 7 - 4x + 4 \\implies -6x + 13 > 11 - 4x$. Pindahkan suku: $-6x + 4x > 11 - 13 \\implies -2x > -2$. Bagi $-2$ dan balikkan tanda: $x < 1$."
+      },
+
+      // --- KELOMPOK 2: 15 SOAL CERITA BARU (Nomor 16 - 30) ---
+      {
+        id: 16,
+        type: "Soal Cerita",
+        question: "Sebuah jembatan desa hanya aman dilalui kendaraan dengan total berat maksimal $3.500\\text{ kg}$. Sebuah truk kosong memiliki berat $1.900\\text{ kg}$ dan akan mengangkut beberapa karung beras yang masing-masing beratnya $50\\text{ kg}$. Berapa karung beras ($k$) paling banyak yang dapat diangkut truk tersebut sekali jalan?",
+        options: ["$k < 32$", "$k \\ge 32$", "$k \\le 30$", "$k \\le 32$"],
+        answer: 3, // D
+        explanation: "Model matematika: $1.900 + 50k \\le 3.500 \\implies 50k \\le 1.600 \\implies k \\le 32$. Paling banyak $32$ karung beras yang dapat diangkut."
+      },
+      {
+        id: 17,
+        type: "Soal Cerita",
+        question: "Pak Hendra memiliki sebidang kebun berbentuk persegi panjang dengan panjang $(3x + 5)\\text{ meter}$ dan lebar $10\\text{ meter}$. Jika luas kebun tersebut lebih dari $170\\text{ m}^2$, batas nilai $x$ yang memenuhi adalah...",
+        options: ["$x > 4$", "$x \\ge 4$", "$x < 4$", "$x > 5$"],
+        answer: 0, // A
+        explanation: "Luas persegi panjang $> 170$: $10(3x + 5) > 170 \\implies 3x + 5 > 17 \\implies 3x > 12 \\implies x > 4$."
+      },
+      {
+        id: 18,
+        type: "Soal Cerita",
+        question: "Tarif pengiriman paket menggunakan kurir instan terdiri dari biaya dasar Rp12.000 ditambah Rp2.500 untuk setiap kilometer jarak tempuh. Jika Sinta hanya memiliki anggaran pengiriman kurang dari Rp42.000, berapa kilometer ($j$) jarak pengiriman yang mungkin?",
+        options: ["$j \\le 12$", "$j < 12$", "$j > 12$", "$j < 14$"],
+        answer: 1, // B
+        explanation: "Total biaya $< 42.000$: $12.000 + 2.500j < 42.000 \\implies 2.500j < 30.000 \\implies j < 12$."
+      },
+      {
+        id: 19,
+        type: "Soal Cerita",
+        question: "Sebuah taman berbentuk trapesium memiliki dua sisi sejajar dengan panjang $(2x + 1)\\text{ m}$ dan $(3x + 4)\\text{ m}$, serta tinggi $8\\text{ m}$. Jika luas taman tersebut tidak kurang dari $100\\text{ m}^2$, tentukan nilai $x$ yang memenuhi!",
+        options: ["$x \\le 4$", "$x > 4$", "$x \\ge 4$", "$x \\ge 5$"],
+        answer: 2, // C
+        explanation: "Luas trapesium $= \\frac{1}{2} \\times [(2x + 1) + (3x + 4)] \\times 8 \\ge 100 \\implies 4(5x + 5) \\ge 100 \\implies 5x + 5 \\ge 25 \\implies 5x \\ge 20 \\implies x \\ge 4$."
+      },
+      {
+        id: 20,
+        type: "Soal Cerita",
+        question: "Di dalam sebuah kotak terdapat sejumlah kelereng merah ($m$). Jumlah kelereng biru adalah $4$ lebih banyak dari dua kali jumlah kelereng merah. Jika jumlah seluruh kelereng di dalam kotak paling banyak $40$ butir, berapa banyak kelereng merah maksimal yang ada?",
+        options: ["$m < 12$", "$m \\ge 12$", "$m \\le 18$", "$m \\le 12$"],
+        answer: 3, // D
+        explanation: "Kelereng merah $= m$, kelereng biru $= 2m + 4$. Total paling banyak $40$: $m + (2m + 4) \\le 40 \\implies 3m + 4 \\le 40 \\implies 3m \\le 36 \\implies m \\le 12$."
+      },
+      {
+        id: 21,
+        type: "Soal Cerita",
+        question: "Tiga bilangan genap berurutan memiliki jumlah lebih dari $66$. Jika bilangan terkecil dimisalkan $n$, pertidaksamaan yang menyatakan syarat nilai $n$ adalah...",
+        options: ["$n > 20$", "$n \\ge 20$", "$n < 20$", "$n > 22$"],
+        answer: 0, // A
+        explanation: "Tiga bilangan genap berurutan: $n$, $n + 2$, dan $n + 4$. Jumlahnya $> 66$: $n + (n + 2) + (n + 4) > 66 \\implies 3n + 6 > 66 \\implies 3n > 60 \\implies n > 20$."
+      },
+      {
+        id: 22,
+        type: "Soal Cerita",
+        question: "Sebuah lilin memiliki panjang awal $24\\text{ cm}$. Ketika dinyalakan, panjang lilin berkurang $1,5\\text{ cm}$ setiap jam. Agar sisa panjang lilin masih lebih dari $9\\text{ cm}$, berapa lama ($t$ jam) lilin tersebut boleh dinyalakan?",
+        options: ["$t > 10$", "$t < 10$", "$t \\le 10$", "$t < 8$"],
+        answer: 1, // B
+        explanation: "Sisa panjang $> 9$: $24 - 1,5t > 9 \\implies -1,5t > -15$. Bagi dengan $-1,5$ dan balikkan tanda: $t < 10$."
+      },
+      {
+        id: 23,
+        type: "Soal Cerita",
+        question: "Untuk mengikuti lomba lari maraton kategori pelajar, rata-rata waktu tempuh dari $3$ kali uji coba tidak boleh lebih dari $28$ menit. Pada dua uji coba pertama, Bagas mencatat waktu $30$ menit dan $27$ menit. Berapa menit ($w$) waktu maksimal Bagas pada uji coba ketiga?",
+        options: ["$w \\ge 27$", "$w < 27$", "$w \\le 27$", "$w \\le 28$"],
+        answer: 2, // C
+        explanation: "Rata-rata $\\le 28$: $\\frac{30 + 27 + w}{3} \\le 28 \\implies 57 + w \\le 84 \\implies w \\le 27$."
+      },
+      {
+        id: 24,
+        type: "Soal Cerita",
+        question: "Sebuah gedung bioskop menjual tiket reguler seharga Rp35.000. Pengelola menargetkan pemasukan dari penjualan tiket pada suatu sesi minimal Rp2.800.000 setelah dipotong biaya kebersihan ruangan sebesar Rp350.000. Berapa lembar tiket ($t$) paling sedikit yang harus terjual?",
+        options: ["$t \\ge 80$", "$t \\le 90$", "$t > 90$", "$t \\ge 90$"],
+        answer: 3, // D
+        explanation: "Pemasukan bersih minimal $2.800.000$: $35.000t - 350.000 \\ge 2.800.000 \\implies 35.000t \\ge 3.150.000 \\implies t \\ge 90$."
+      },
+      {
+        id: 25,
+        type: "Soal Cerita",
+        question: "Tabungan Nabila saat ini sebesar Rp150.000 dan ia menabung secara rutin Rp25.000 setiap minggu. Sedangkan tabungan Adit saat ini sebesar Rp330.000 dan ia menabung Rp10.000 setiap minggu. Setelah berapa minggu ($m$) tabungan Nabila akan lebih banyak daripada tabungan Adit?",
+        options: ["$m > 12$", "$m \\ge 12$", "$m < 12$", "$m > 10$"],
+        answer: 0, // A
+        explanation: "Tabungan Nabila $> $ Tabungan Adit: $150.000 + 25.000m > 330.000 + 10.000m \\implies 15.000m > 180.000 \\implies m > 12$."
+      },
+      {
+        id: 26,
+        type: "Soal Cerita",
+        question: "Sebuah akuarium berbentuk balok memiliki panjang $60\\text{ cm}$ dan lebar $30\\text{ cm}$. Tinggi air di dalam akuarium saat ini adalah $(x + 5)\\text{ cm}$. Jika volume air di dalam akuarium tersebut kurang dari $45.000\\text{ cm}^3$, batas nilai $x$ adalah...",
+        options: ["$x < 25$", "$x < 20$", "$x \\le 20$", "$x > 20$"],
+        answer: 1, // B
+        explanation: "Volume balok $< 45.000$: $60 \\times 30 \\times (x + 5) < 45.000 \\implies 1.800(x + 5) < 45.000 \\implies x + 5 < 25 \\implies x < 20$."
+      },
+      {
+        id: 27,
+        type: "Soal Cerita",
+        question: "Dalam sebuah kompetisi sains terdapat $25$ soal. Jawaban benar mendapat skor $4$, jawaban salah mendapat skor $-1$, dan tidak dijawab mendapat skor $0$. Fajar menjawab semua soal dan ingin memperoleh skor paling sedikit $70$. Berapa soal ($b$) paling sedikit yang harus dijawab benar oleh Fajar?",
+        options: ["$b \\ge 18$", "$b \\le 19$", "$b \\ge 19$", "$b > 19$"],
+        answer: 2, // C
+        explanation: "Jika benar $= b$, maka salah $= 25 - b$. Total skor $\\ge 70$: $4b + (-1)(25 - b) \\ge 70 \\implies 4b - 25 + b \\ge 70 \\implies 5b \\ge 95 \\implies b \\ge 19$."
+      },
+      {
+        id: 28,
+        type: "Soal Cerita",
+        question: "Panjang kawat yang tersedia untuk membuat kerangka sebuah kubus dengan panjang rusuk $(x + 2)\\text{ cm}$ tidak lebih dari $84\\text{ cm}$. Berapakah batas nilai $x$ yang memenuhi?",
+        options: ["$x \\le 7$", "$x < 5$", "$x \\ge 5$", "$x \\le 5$"],
+        answer: 3, // D
+        explanation: "Kubus memiliki $12$ rusuk sama panjang. Panjang kerangka $\\le 84$: $12(x + 2) \\le 84 \\implies x + 2 \\le 7 \\implies x \\le 5$."
+      },
+      {
+        id: 29,
+        type: "Soal Cerita",
+        question: "Sebuah konveksi mampu memproduksi $18$ potong kemeja per hari. Setelah bekerja selama $h$ hari, pesanan sebanyak $250$ potong kemeja masih tersisa lebih dari $34$ potong yang belum selesai. Pertidaksamaan yang menyatakan lama hari kerja $h$ adalah...",
+        options: ["$h < 12$", "$h > 12$", "$h \\le 12$", "$h < 14$"],
+        answer: 0, // A
+        explanation: "Sisa pesanan $> 34$: $250 - 18h > 34 \\implies -18h > -216$. Bagi dengan $-18$ dan balikkan tanda: $h < 12$."
+      },
+      {
+        id: 30,
+        type: "Soal Cerita",
+        question: "Harga $1\\text{ kg}$ mangga adalah Rp18.000 dan harga $1\\text{ kg}$ jeruk adalah Rp22.000. Ibu membeli $3\\text{ kg}$ jeruk dan beberapa kilogram mangga ($m$). Jika Ibu membayar dengan selembar uang Rp100.000 dan mendapat kembalian paling sedikit Rp7.000, berapa kilogram mangga maksimal yang dibeli Ibu?",
+        options: ["$m \\le 2$", "$m \\le 1,5$", "$m \\ge 1,5$", "$m < 1,5$"],
+        answer: 1, // B
+        explanation: "Kembalian $\\ge 7.000$: $100.000 - (3 \\times 22.000 + 18.000m) \\ge 7.000 \\implies 34.000 - 18.000m \\ge 7.000 \\implies -18.000m \\ge -27.000 \\implies m \\le 1,5$."
+      }
+    ];
+
+    const STORAGE_KEY = 'ptlsv_quiz_lanjutan_30_v1';
+    const optionLabels = ['A', 'B', 'C', 'D'];
+
+    let quizState = {
+      currentIndex: 0,
+      answers: {} // { [questionId]: optionIndex }
+    };
+
+    // Muat progres dari localStorage agar tahan reload dan putus jaringan
+    function loadQuizState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < quizQuestions.length) {
+              quizState.currentIndex = parsed.currentIndex;
+            }
+            if (parsed.answers && typeof parsed.answers === 'object') {
+              quizState.answers = parsed.answers;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback jika localStorage tidak tersedia
+      }
+    }
+
+    // Simpan progres ke localStorage secara otomatis
+    function saveQuizState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(quizState));
+        const badge = document.getElementById('local-save-badge');
+        if (badge) {
+          badge.classList.add('ring-2', 'ring-emerald-400');
+          setTimeout(() => badge.classList.remove('ring-2', 'ring-emerald-400'), 350);
+        }
+      } catch (e) {
+        // Abaikan jika gagal menulis ke storage
+      }
+    }
+
+    // Render rumus LaTeX pada kontainer target
+    function renderLatex(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Hitung jumlah benar, salah, dan belum dijawab
+    function getStats() {
+      let correct = 0;
+      let wrong = 0;
+      quizQuestions.forEach((q) => {
+        if (Object.prototype.hasOwnProperty.call(quizState.answers, q.id)) {
+          if (quizState.answers[q.id] === q.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+      const answered = correct + wrong;
+      const empty = quizQuestions.length - answered;
+      return { correct, wrong, answered, empty };
+    }
+
+    // Perbarui header dan progress bar
+    function renderHeaderAndProgress() {
+      const stats = getStats();
+      const total = quizQuestions.length;
+      const pct = Math.round((stats.answered / total) * 100);
+
+      document.getElementById('header-score-text').textContent = `${stats.correct} / ${total} Soal`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('nav-done-count').textContent = `${stats.answered} / ${total} Terisi`;
+    }
+
+    // Render grid navigasi 1 - 30
+    function renderNavGrid() {
+      const grid = document.getElementById('nav-numbers-grid');
+      grid.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isCurrent = idx === quizState.currentIndex;
+        const hasAns = Object.prototype.hasOwnProperty.call(quizState.answers, q.id);
+        const isCorrect = hasAns && quizState.answers[q.id] === q.answer;
+
+        let cls = 'h-10 rounded-xl text-xs sm:text-sm font-bold border flex items-center justify-center transition ';
+        if (hasAns) {
+          cls += isCorrect
+            ? 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 '
+            : 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600 ';
+        } else {
+          cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ';
+        }
+
+        if (isCurrent) {
+          cls += 'ring-2 ring-indigo-600 ring-offset-2 ';
+        }
+
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          quizState.currentIndex = idx;
+          saveQuizState();
+          renderAll();
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // Render soal aktif, pilihan ganda, dan umpan balik langsung
+    function renderCurrentQuestion() {
+      const q = quizQuestions[quizState.currentIndex];
+      const hasAns = Object.prototype.hasOwnProperty.call(quizState.answers, q.id);
+      const chosenIdx = quizState.answers[q.id];
+
+      document.getElementById('q-number-badge').textContent = `Soal ${q.id} dari ${quizQuestions.length}`;
+      const typeBadge = document.getElementById('q-type-badge');
+      typeBadge.textContent = q.type;
+      if (q.type === 'Soal Cerita') {
+        typeBadge.className = 'px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold';
+      } else {
+        typeBadge.className = 'px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold';
+      }
+
+      const statusEl = document.getElementById('q-answered-status');
+      if (hasAns) {
+        if (chosenIdx === q.answer) {
+          statusEl.textContent = 'Status: Benar';
+          statusEl.className = 'text-xs font-bold text-emerald-700';
+        } else {
+          statusEl.textContent = 'Status: Salah';
+          statusEl.className = 'text-xs font-bold text-rose-700';
+        }
+      } else {
+        statusEl.textContent = 'Belum dijawab';
+        statusEl.className = 'text-xs font-semibold text-slate-400';
+      }
+
+      const qTextEl = document.getElementById('q-text');
+      qTextEl.textContent = q.question;
+
+      const optionsEl = document.getElementById('q-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let btnCls = 'w-full p-3.5 sm:p-4 rounded-xl border-2 text-left flex items-center justify-between gap-3 transition ';
+        let badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 ';
+        let rightBadge = '';
+
+        if (!hasAns) {
+          btnCls += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-900 cursor-pointer';
+          badgeCls += 'bg-slate-100 text-slate-700';
+        } else {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btnCls += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+            badgeCls += 'bg-emerald-600 text-white';
+            rightBadge = '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-200/80 text-emerald-900 shrink-0">Benar</span>';
+          } else if (idx === chosenIdx) {
+            btnCls += 'border-rose-500 bg-rose-50 text-rose-950';
+            badgeCls += 'bg-rose-600 text-white';
+            rightBadge = '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-200/80 text-rose-900 shrink-0">Salah</span>';
+          } else {
+            btnCls += 'border-slate-200 bg-slate-50 text-slate-400 opacity-75';
+            badgeCls += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = btnCls;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="${badgeCls}">${optionLabels[idx]}</span>
+            <span class="text-xs sm:text-sm font-semibold leading-relaxed">${optText}</span>
+          </div>
+          ${rightBadge}
+        `;
+
+        if (!hasAns) {
+          btn.onclick = () => submitAnswer(q.id, idx);
+        }
+
+        optionsEl.appendChild(btn);
+      });
+
+      // Umpan balik benar/salah langsung muncul ketika menjawab
+      const fbBox = document.getElementById('q-feedback');
+      const fbTitle = document.getElementById('q-feedback-title');
+      const fbTag = document.getElementById('q-feedback-tag');
+      const fbBody = document.getElementById('q-feedback-body');
+
+      if (hasAns) {
+        fbBox.classList.remove('hidden');
+        const isCorrect = chosenIdx === q.answer;
+        if (isCorrect) {
+          fbBox.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/80 text-emerald-950 p-4 sm:p-5 space-y-2';
+          fbTitle.textContent = 'Jawaban Benar!';
+          fbTitle.className = 'text-sm sm:text-base font-extrabold text-emerald-800';
+          fbTag.textContent = `Opsi ${optionLabels[q.answer]}`;
+          fbTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+        } else {
+          fbBox.className = 'rounded-2xl border border-rose-200 bg-rose-50/80 text-rose-950 p-4 sm:p-5 space-y-2';
+          fbTitle.textContent = `Jawaban Salah (Kunci: ${optionLabels[q.answer]})`;
+          fbTitle.className = 'text-sm sm:text-base font-extrabold text-rose-800';
+          fbTag.textContent = `Pilihanmu: ${optionLabels[chosenIdx]}`;
+          fbTag.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900';
+        }
+        fbBody.textContent = q.explanation;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // Tombol navigasi bawah
+      document.getElementById('btn-prev').disabled = quizState.currentIndex === 0;
+      const btnNext = document.getElementById('btn-next');
+      const btnSummaryEnd = document.getElementById('btn-summary-end');
+
+      if (quizState.currentIndex === quizQuestions.length - 1) {
+        btnNext.classList.add('hidden');
+        btnSummaryEnd.classList.remove('hidden');
+      } else {
+        btnNext.classList.remove('hidden');
+        btnSummaryEnd.classList.add('hidden');
+      }
+
+      renderLatex(document.querySelector('main'));
+    }
+
+    function submitAnswer(questionId, optionIndex) {
+      if (Object.prototype.hasOwnProperty.call(quizState.answers, questionId)) return;
+      quizState.answers[questionId] = optionIndex;
+      saveQuizState();
+      renderAll();
+    }
+
+    function goPrev() {
+      if (quizState.currentIndex > 0) {
+        quizState.currentIndex--;
+        saveQuizState();
+        renderAll();
+      }
+    }
+
+    function goNext() {
+      if (quizState.currentIndex < quizQuestions.length - 1) {
+        quizState.currentIndex++;
+        saveQuizState();
+        renderAll();
+      }
+    }
+
+    function openSummaryModal() {
+      const stats = getStats();
+      const score100 = Math.round((stats.correct / quizQuestions.length) * 100);
+
+      document.getElementById('sum-correct').textContent = stats.correct;
+      document.getElementById('sum-wrong').textContent = stats.wrong;
+      document.getElementById('sum-empty').textContent = stats.empty;
+      document.getElementById('sum-score-100').textContent = score100;
+
+      let note = 'Masih ada soal yang belum dijawab. Lanjutkan pengerjaanmu!';
+      if (stats.empty === 0) {
+        if (score100 >= 85) note = 'Sangat mantap! Pemahaman PtLSV lanjutan dan soal ceritamu sudah sangat kuat.';
+        else if (score100 >= 70) note = 'Bagus! Tinjau kembali pembahasan pada soal yang masih salah.';
+        else note = 'Terus berlatih, perhatikan operasi aljabar dan pembalikan tanda saat dibagi bilangan negatif.';
+      }
+      document.getElementById('sum-note').textContent = note;
+
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      quizState = {
+        currentIndex: 0,
+        answers: {}
+      };
+      saveQuizState();
+      closeResetModal();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeaderAndProgress();
+      renderNavGrid();
+      renderCurrentQuestion();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadQuizState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
